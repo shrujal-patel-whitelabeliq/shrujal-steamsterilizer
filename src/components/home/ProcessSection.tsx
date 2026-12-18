@@ -67,7 +67,7 @@ export function ProcessSection() {
     <section id="process" aria-labelledby="process-title" className="bg-steel-50 py-20 lg:py-28">
       <div ref={scope} className="container-x">
         {/* Heading left, lead right */}
-        <div className="mb-14 grid items-end gap-6 border-b border-steel-200 pb-10 lg:grid-cols-2 lg:gap-20">
+        <div className="mb-14 grid items-end gap-6 lg:mb-16 lg:grid-cols-2 lg:gap-20">
           <SectionHeading id="process-title" eyebrow="The process" title="How steam sterilization works" />
           <Reveal as="p" className="max-w-[460px] text-lg leading-relaxed text-steel-600 lg:justify-self-end">
             Four stages, from the hopper to the clean room. Scroll through each one and follow it on the diagram.
