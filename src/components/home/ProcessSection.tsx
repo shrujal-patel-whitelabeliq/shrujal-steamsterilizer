@@ -103,7 +103,7 @@ export function ProcessSection() {
           </div>
 
           {/* Steps */}
-          <ol className="border-t border-steel-200">
+          <ol className="border-t-[3px] border-cyan-500/30">
             {steps.map((step, i) => (
               <li
                 key={step.stage}
@@ -111,7 +111,7 @@ export function ProcessSection() {
                   stepRefs.current[i] = el;
                 }}
                 data-active={active === i}
-                className="group/step relative grid grid-cols-1 items-center gap-2 border-b border-steel-200 py-10 sm:grid-cols-[auto_1fr] sm:gap-8 lg:min-h-[30vh]"
+                className="group/step relative grid grid-cols-1 items-center gap-2 border-b-[3px] border-cyan-500/30 py-10 sm:grid-cols-[auto_1fr] sm:gap-8 lg:min-h-[30vh]"
               >
                 <p className="flex flex-col font-display text-[2.5rem] font-bold leading-none text-transparent [-webkit-text-stroke:1.5px_var(--color-steel-200)] transition-[color,-webkit-text-stroke-color] duration-[400ms] group-data-[active=true]/step:text-cyan-700 group-data-[active=true]/step:[-webkit-text-stroke-color:var(--color-cyan-700)] lg:text-[clamp(3.5rem,6vw,6.875rem)]">
                   <span className="mb-2 block text-sm font-semibold uppercase leading-tight tracking-[0.12em] text-steel-600 [-webkit-text-stroke:0] transition-colors duration-[400ms] group-data-[active=true]/step:text-cyan-700">
