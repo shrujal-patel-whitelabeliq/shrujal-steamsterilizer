@@ -7,12 +7,14 @@ interface TextBlockProps {
   paragraphs: readonly string[];
   /** Render the first paragraph as a large lead */
   lead?: boolean;
+  /** Smaller lead, for when it sits under a title */
+  compactLead?: boolean;
   className?: string;
   id?: string;
 }
 
 /** Reusable verbatim-content block for company pages. */
-export function TextBlock({ eyebrow, title, paragraphs, lead = false, className, id }: TextBlockProps) {
+export function TextBlock({ eyebrow, title, paragraphs, lead = false, compactLead = false, className, id }: TextBlockProps) {
   const [first, ...rest] = paragraphs;
   return (
     <div className={cn("max-w-3xl", className)}>
@@ -31,7 +33,10 @@ export function TextBlock({ eyebrow, title, paragraphs, lead = false, className,
         className={cn(
           title || eyebrow ? "mt-6" : "",
           lead
-            ? "font-display text-[clamp(1.35rem,2.4vw,1.9rem)] font-bold leading-snug text-indigo-900"
+            ? cn(
+                "font-display font-bold leading-snug text-indigo-900",
+                compactLead ? "text-[clamp(1.2rem,2vw,1.55rem)]" : "text-[clamp(1.35rem,2.4vw,1.9rem)]",
+              )
             : "text-lg leading-relaxed text-steel-600",
         )}
       >

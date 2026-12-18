@@ -36,6 +36,7 @@ export default function AboutPage() {
             eyebrow="Our History"
             title="The House of Karsandas Bechardas & Sons"
             lead
+            compactLead
             paragraphs={[about.intro, ...about.paragraphs.slice(0, 2), ...about.moreParagraphs, about.paragraphs[2]]}
           />
           <div className="space-y-6 lg:sticky lg:top-28 lg:self-start">

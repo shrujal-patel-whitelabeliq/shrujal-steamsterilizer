@@ -39,6 +39,7 @@ export function GallerySection() {
           src="/media/jb-brothers.mp4"
           poster="/media/jb-brothers-poster.webp"
           muted
+          loop
           playsInline
           preload="none"
           onPlay={() => setStarted(true)}

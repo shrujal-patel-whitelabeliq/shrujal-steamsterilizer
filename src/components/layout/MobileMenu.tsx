@@ -95,7 +95,7 @@ export function MobileMenu({ open, onClose, groups, pathname }: MobileMenuProps)
             animate={reduce ? { opacity: 1 } : { x: 0 }}
             exit={reduce ? { opacity: 0 } : { x: "100%" }}
             transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
-            className="bg-blueprint absolute inset-y-0 right-0 flex w-full max-w-md flex-col overflow-y-auto overscroll-contain bg-indigo-900 text-white"
+            className="absolute inset-y-0 right-0 flex w-full max-w-md flex-col overflow-y-auto overscroll-contain bg-indigo-900 text-white"
           >
             <div className="flex h-[84px] shrink-0 items-center justify-between px-5 sm:px-8">
               <Image src="/images/brand/jb-brothers-logo-white.webp" alt="JB Brothers" width={176} height={36} />
