@@ -90,6 +90,20 @@
       linear-gradient(to bottom, rgb(57 49 133 / 0.06) 1px, transparent 1px);
     background-size: 64px 64px;
   }
+  /* Link text whose underline grows from 0 to 100% of its width while the link (<a>) is
+     hovered or keyboard-focused. Wrap the link's text in <span class="link-grow">. */
+  .link-grow {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    padding-bottom: 2px;
+    transition: background-size 0.4s var(--ease-out-expo);
+  }
+  a:hover .link-grow,
+  a:focus-visible .link-grow {
+    background-size: 100% 1px;
+  }
 }
 
 /* ---------- Animation system support ---------- */

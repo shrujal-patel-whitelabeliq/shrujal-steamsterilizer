@@ -190,6 +190,16 @@ export const faqs = [
     source: "About Us — Company Profile",
   },
   {
+    q: "Which products can be steam sterilized?",
+    a: "Spices, herbs, seeds, ingredients and plant material are treated in the semi continuous, batch and continuous steam sterilizers. For packed prepared food products, the retort steam sterilizer stainless steel autoclave is the suitable machine.",
+    source: "Semi Continues Steam Sterllizer, Continuous Steam Sterilizer With Dryer, Retort Steam Sterilizer",
+  },
+  {
+    q: "What capacities do your steam sterilizers come in?",
+    a: "Semi continuous: 250, 500, 750 and 1000 kg per batch. Batch: 500 to 3000 kg per batch. Continuous with dryer: about 500, 1000 or 1500 kg per hour.",
+    source: "Semi Continues Steam Sterllizer, Batch Steam Sterilizer, Continuous Steam Sterilizer With Dryer",
+  },
+  {
     q: "What is a semi continuous steam sterilizer used for?",
     a: "The semi continuous steam sterilizer treats spices, herbs, ingredients, seeds and plants with natural steam — no chemical residue. It pre-heats and sterilizes the product in the same vessel, then cools it, with micro load reduction up to 5 logs. Capacities are 250 kg, 500 kg, 750 kg and 1000 kg per batch (0.5 bulk density), with a process time of about 30 minutes.",
     source: "Semi Continues Steam Sterllizer",
@@ -198,6 +208,11 @@ export const faqs = [
     q: "What capacities does the batch steam sterilizer come in?",
     a: "The batch steam sterilizer is available in 500, 1000, 1500, 2000, 2500 and 3000 kg per batch, with PLC controls and a stainless steel autoclave vessel.",
     source: "Batch Steam Sterilizer",
+  },
+  {
+    q: "What are the machines made of?",
+    a: "Stainless steel. The batch steam sterilizer is M.O.C. stainless steel and the continuous steam sterilizer with dryer uses an S.S. cylindrical horizontal vessel with an S.S. sieve oscillating bed; the retort steam sterilizer is a stainless steel autoclave. On the mass ribben paddle blender, cone mixuture and continuous conveyor dryer the contact parts are S.S. 304Q with S.S. 316Q optional, and the S.S. liquid mixing tanks, centrifugal pumps and filling machines are S.S. 316Q.",
+    source: "Product pages — specifications",
   },
   {
     q: "Does JB Brothers export its machinery?",

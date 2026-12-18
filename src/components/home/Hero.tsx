@@ -32,29 +32,32 @@ export function Hero() {
     <section
       ref={root}
       aria-labelledby="hero-title"
-      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-white text-indigo-950"
+      className="relative isolate flex flex-col bg-white text-indigo-950"
     >
-      {/* Background: original homepage slider photograph, darkened */}
-      <div className="hero-anim-bg absolute inset-0 -z-20">
-        <div className="hero-bg-parallax absolute inset-0">
-        <Image
-          src="/images/hero/spices-banner-2.webp"
-          alt=""
-          fill
-          sizes="100vw"
-          quality={60}
-          loading="eager"
-          className="object-cover opacity-[0.08]"
-        />
+      {/* Backgrounds are clipped here, not on the section, so the machine can hang below the banner */}
+      <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">
+        {/* Background: original homepage slider photograph, darkened */}
+        <div className="hero-anim-bg absolute inset-0 -z-20">
+          <div className="hero-bg-parallax absolute inset-0">
+          <Image
+            src="/images/hero/spices-banner-2.webp"
+            alt=""
+            fill
+            sizes="100vw"
+            quality={60}
+            loading="eager"
+            className="object-cover opacity-[0.08]"
+          />
+          </div>
         </div>
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_70%_40%,rgb(0_154_211/0.14),transparent_55%),linear-gradient(100deg,#ffffff_30%,rgb(241_245_251)_100%)]"
+        />
+        <div aria-hidden="true" className="bg-blueprint-light absolute inset-0 -z-10" />
       </div>
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_70%_40%,rgb(0_154_211/0.14),transparent_55%),linear-gradient(100deg,#ffffff_30%,rgb(241_245_251)_100%)]"
-      />
-      <div aria-hidden="true" className="bg-blueprint-light absolute inset-0 -z-10" />
 
-      <div className="container-x grid flex-1 items-center gap-12 pt-36 pb-10 lg:grid-cols-[1fr_1fr] lg:pt-40">
+      <div className="container-x grid flex-1 items-center gap-12 pt-36 lg:grid-cols-[1fr_1fr] lg:pt-40">
         <div className="hero-copy max-w-2xl">
           <p className="hero-anim-up eyebrow mb-6 text-cyan-700" style={delay(0.2)}>
             Est. {company.established} · Ahmedabad, India

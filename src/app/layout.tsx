@@ -3,6 +3,7 @@ import { Inter, Montserrat } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/animations/SmoothScroll";
+import { BackToTop } from "@/components/common/BackToTop";
 import { Analytics } from "@/components/analytics/Analytics";
 import { company } from "@/data/site-content";
 import "./globals.css";
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {children}
           </main>
           <Footer />
+          <BackToTop />
         </SmoothScroll>
         <Analytics />
       </body>

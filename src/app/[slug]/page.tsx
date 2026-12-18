@@ -259,7 +259,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <Reveal as="ul" stagger={0.08} className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {related.map((p) => (
               <li key={p.slug}>
-                <ProductCard product={p} index={products.indexOf(p)} />
+                <ProductCard product={p} />
               </li>
             ))}
           </Reveal>

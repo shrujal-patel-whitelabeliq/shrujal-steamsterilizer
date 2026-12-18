@@ -12,9 +12,14 @@ export function FooterLink({ href, className, children }: { href: string; classN
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className={cn(className, active && "font-bold text-cyan-300")}
+      className={cn(
+        className,
+        // Links are full white (plain footer text is dimmer); the current page is also bold.
+        "text-white",
+        active && "font-bold",
+      )}
     >
-      {children}
+      <span className="link-grow">{children}</span>
     </Link>
   );
 }

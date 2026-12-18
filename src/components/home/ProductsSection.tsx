@@ -91,13 +91,13 @@ export function ProductsSection({ catalog = false }: { catalog?: boolean }) {
                   {active && (
                     <motion.span
                       layoutId="product-filter-pill"
-                      className="absolute inset-0 -z-0 rounded-btn bg-indigo-700"
+                      className="absolute inset-0 -z-0 rounded-btn bg-cyan-700"
                       transition={{ type: "spring", stiffness: 400, damping: 34 }}
                     />
                   )}
                   <span className="relative">
                     {c.label}
-                    <span className={cn("ml-1.5 text-xs", active ? "text-cyan-300" : "text-steel-400")}>
+                    <span className={cn("ml-1.5 text-xs", active ? "text-white/85" : "text-steel-400")}>
                       {getProductsByCategory(c.id).length}
                     </span>
                   </span>
@@ -121,7 +121,7 @@ export function ProductsSection({ catalog = false }: { catalog?: boolean }) {
                   exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.92 }}
                   transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                 >
-                  <ProductCard product={p} index={products.indexOf(p)} reveal={!interacted} />
+                  <ProductCard product={p} reveal={!interacted} />
                 </motion.li>
               ))}
             </AnimatePresence>

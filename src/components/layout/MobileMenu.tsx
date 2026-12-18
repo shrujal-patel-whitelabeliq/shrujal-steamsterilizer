@@ -88,11 +88,14 @@ export function MobileMenu({ open, onClose, groups, pathname }: MobileMenuProps)
             role="dialog"
             aria-modal="true"
             aria-label="Site navigation"
+            // Lenis is stopped while the menu is open and then cancels every wheel/touch scroll;
+            // this attribute tells it to leave the panel's own scrolling alone.
+            data-lenis-prevent
             initial={reduce ? { opacity: 0 } : { x: "100%" }}
             animate={reduce ? { opacity: 1 } : { x: 0 }}
             exit={reduce ? { opacity: 0 } : { x: "100%" }}
             transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
-            className="bg-blueprint absolute inset-y-0 right-0 flex w-full max-w-md flex-col overflow-y-auto bg-indigo-900 text-white"
+            className="bg-blueprint absolute inset-y-0 right-0 flex w-full max-w-md flex-col overflow-y-auto overscroll-contain bg-indigo-900 text-white"
           >
             <div className="flex h-[84px] shrink-0 items-center justify-between px-5 sm:px-8">
               <Image src="/images/brand/jb-brothers-logo-white.webp" alt="JB Brothers" width={176} height={36} />

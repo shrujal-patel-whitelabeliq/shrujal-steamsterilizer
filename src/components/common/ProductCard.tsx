@@ -6,7 +6,6 @@ import { cn } from "@/lib/cn";
 
 interface ProductCardProps {
   product: Product;
-  index: number;
   className?: string;
   /** Adds the CSS pre-reveal state for the GSAP scroll stagger */
   reveal?: boolean;
@@ -15,19 +14,21 @@ interface ProductCardProps {
 const categoryLabel = (id: Product["category"]) => productCategories.find((c) => c.id === id)?.label ?? "";
 
 /** Product card: original photo, name, live summary, View Details CTA. */
-export function ProductCard({ product, index, className, reveal }: ProductCardProps) {
+export function ProductCard({ product, className, reveal }: ProductCardProps) {
   const headingId = `product-${product.slug}`;
   return (
     <article
       aria-labelledby={headingId}
       data-reveal={reveal ? "" : undefined}
       className={cn(
-        "product-card group relative flex h-full flex-col overflow-hidden rounded-btn border border-steel-200 bg-white transition-[transform,box-shadow,border-color] duration-500 ease-[var(--ease-out-expo)]",
+        // Tailwind v4 lifts with `translate`, so that is what must transition. The `before:` strip is
+        // as tall as the lift: it keeps the pointer over the card at the bottom edge (no hover flicker).
+        "product-card group relative flex h-full flex-col rounded-btn border border-steel-200 bg-white transition-[translate,box-shadow,border-color] duration-500 ease-[var(--ease-out-expo)] before:absolute before:inset-x-0 before:top-full before:h-2 before:content-['']",
         "hover:-translate-y-2 hover:border-brand-cyan/50 hover:shadow-[0_30px_60px_-25px_rgb(57_49_133/0.45)] focus-within:border-brand-cyan/50",
         className,
       )}
     >
-      <div className="relative aspect-[4/3.4] overflow-hidden bg-steel-50">
+      <div className="relative aspect-[4/3.4] overflow-hidden rounded-t-[inherit] bg-steel-50">
         {product.image ? (
           <Image
             src={product.image}
@@ -43,9 +44,6 @@ export function ProductCard({ product, index, className, reveal }: ProductCardPr
             <span className="text-xs font-bold tracking-wide text-indigo-700/70">Photo coming soon</span>
           </div>
         )}
-        <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 font-display text-[0.7rem] font-bold text-indigo-700 backdrop-blur">
-          {String(index + 1).padStart(2, "0")}
-        </span>
         {/* Hover sweep line */}
         <span
           aria-hidden="true"
