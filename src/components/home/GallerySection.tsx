@@ -1,16 +1,31 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Play } from "lucide-react";
+import { observeOnce } from "@/lib/observe";
 
 export function GallerySection() {
-  const [videoPlaying, setVideoPlaying] = useState(false);
+  // Only true once the video has actually played, so the big play button stays
+  // available if the browser refuses to autoplay.
+  const [started, setStarted] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
-  const playVideo = () => {
-    setVideoPlaying(true);
-    requestAnimationFrame(() => videoRef.current?.play());
-  };
+  /**
+   * Starts itself when it scrolls into view rather than using the autoplay
+   * attribute: the file is 13 MB, and autoplay would download it for every
+   * visitor, including those who never scroll this far. Reduced-motion visitors
+   * get the first frame and the play button instead.
+   */
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    return observeOnce(video, () => {
+      // Refused autoplay (some mobile/data-saver settings) leaves the play button up
+      video.play().catch(() => {});
+    });
+  }, []);
+
+  const playVideo = () => videoRef.current?.play();
 
   return (
     <section id="gallery" aria-label="JB Brothers company video" className="relative bg-indigo-950">
@@ -18,15 +33,18 @@ export function GallerySection() {
       <div className="relative aspect-[4/3] w-full md:aspect-auto md:h-[clamp(540px,85vh,940px)]">
         <video
           ref={videoRef}
-          className="absolute inset-0 size-full object-cover"
+          /* Decorative: silent, no controls, and it ignores the pointer entirely, so
+             there is nothing to click, right-click or download from. */
+          className="pointer-events-none absolute inset-0 size-full object-cover"
           src="/media/jb-brothers.mp4"
           poster="/media/jb-brothers-poster.webp"
-          preload="none"
-          controls={videoPlaying}
+          muted
           playsInline
+          preload="none"
+          onPlay={() => setStarted(true)}
           aria-label="JB Brothers company video"
         />
-        {!videoPlaying && (
+        {!started && (
           <button
             type="button"
             onClick={playVideo}

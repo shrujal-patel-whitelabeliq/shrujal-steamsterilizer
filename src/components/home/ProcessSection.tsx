@@ -111,7 +111,7 @@ export function ProcessSection() {
                   stepRefs.current[i] = el;
                 }}
                 data-active={active === i}
-                className="group/step relative grid grid-cols-1 items-center gap-2 border-b border-steel-200 py-10 before:absolute before:-top-px before:left-0 before:h-[3px] before:w-full before:origin-left before:scale-x-0 before:bg-cyan-500 before:transition-[scale] before:duration-[600ms] before:ease-[cubic-bezier(.7,0,.2,1)] before:content-[''] data-[active=true]:before:scale-x-100 sm:grid-cols-[auto_1fr] sm:gap-8 lg:min-h-[30vh]"
+                className="group/step relative grid grid-cols-1 items-center gap-2 border-b border-steel-200 py-10 sm:grid-cols-[auto_1fr] sm:gap-8 lg:min-h-[30vh]"
               >
                 <p className="flex flex-col font-display text-[2.5rem] font-bold leading-none text-transparent [-webkit-text-stroke:1.5px_var(--color-steel-200)] transition-[color,-webkit-text-stroke-color] duration-[400ms] group-data-[active=true]/step:text-cyan-700 group-data-[active=true]/step:[-webkit-text-stroke-color:var(--color-cyan-700)] lg:text-[clamp(3.5rem,6vw,6.875rem)]">
                   <span className="mb-2 block text-sm font-semibold uppercase leading-tight tracking-[0.12em] text-steel-600 [-webkit-text-stroke:0] transition-colors duration-[400ms] group-data-[active=true]/step:text-cyan-700">
