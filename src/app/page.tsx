@@ -26,8 +26,8 @@ export default function HomePage() {
       <ProductsSection />
       <IndustriesSection />
       <GallerySection />
-      <AboutSection />
       <ProcessSection />
+      <AboutSection />
       <WhyChooseUs />
       <MdsDesk />
       <ClientsSection />

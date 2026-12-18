@@ -62,10 +62,9 @@ export function ProcessSection() {
     { scope },
   );
 
-  // Blueprint grid on grey: a drafting-table ground for the flow diagram, and it keeps this
-  // section distinct from the plain white About section above it.
+  // Flat grey: sits between the dark video section above and the white About section below
   return (
-    <section id="process" aria-labelledby="process-title" className="bg-blueprint-light bg-steel-50 py-20 lg:py-28">
+    <section id="process" aria-labelledby="process-title" className="bg-steel-50 py-20 lg:py-28">
       <div ref={scope} className="container-x">
         {/* Heading left, lead right */}
         <div className="mb-14 grid items-end gap-6 border-b border-steel-200 pb-10 lg:grid-cols-2 lg:gap-20">
