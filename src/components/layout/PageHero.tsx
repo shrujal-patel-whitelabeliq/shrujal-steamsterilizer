@@ -20,12 +20,12 @@ export function PageHero({ title, eyebrow, intro, crumbs, image }: PageHeroProps
     <section className="relative isolate overflow-hidden bg-indigo-950 pt-36 pb-16 text-white sm:pb-20 lg:pt-44 lg:pb-24">
       {image && (
         <div className="hero-anim-bg absolute inset-0 -z-20">
-          <Image src={image} alt="" fill sizes="100vw" loading="eager" className="object-cover opacity-25" />
+          <Image src={image} alt="" fill sizes="100vw" loading="eager" className="object-cover opacity-75" />
         </div>
       )}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_80%_30%,rgb(0_154_211/0.25),transparent_55%),linear-gradient(100deg,var(--color-indigo-950)_35%,rgb(17_14_43/0.7))]"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgb(17_14_43/0.7),transparent_170px),radial-gradient(ellipse_at_80%_30%,rgb(0_154_211/0.15),transparent_55%),linear-gradient(rgb(17_14_43/0.7),rgb(17_14_43/0.7))] xl:bg-[linear-gradient(to_bottom,rgb(17_14_43/0.7),transparent_170px),radial-gradient(ellipse_at_80%_30%,rgb(0_154_211/0.15),transparent_55%),linear-gradient(100deg,rgb(17_14_43/0.85)_15%,rgb(17_14_43/0.52)_60%,rgb(17_14_43/0.15))]"
       />
       <div aria-hidden="true" className="bg-blueprint absolute inset-0 -z-10 opacity-60" />
 
