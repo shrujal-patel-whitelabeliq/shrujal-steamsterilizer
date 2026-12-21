@@ -34,10 +34,12 @@ test.describe("Desktop navigation", () => {
     await expect(header).toHaveClass(/bg-white/);
   });
 
-  test("inner page links land on the friendly placeholder", async ({ page }) => {
-    const res = await page.goto("/management/");
+  test("unknown URLs get the branded 404 page with a way back", async ({ page }) => {
+    const res = await page.goto("/no-such-page/");
     expect(res?.status()).toBe(404);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("This page is being rebuilt");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Error 404: Page not found");
+    await expect(page.getByRole("link", { name: "Back to Home" })).toHaveAttribute("href", "/");
+    await expect(page.getByRole("link", { name: "View Details: ETO Sterilizer" })).toHaveAttribute("href", "/eto-sterilizer/");
   });
 });
 

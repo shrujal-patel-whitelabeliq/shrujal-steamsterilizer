@@ -1,5 +1,46 @@
 import { expect, test } from "@playwright/test";
 
+/** Every page in the live WordPress sitemap (wp-sitemap-posts-page-1.xml) except the empty, redirected /our-service/. */
+const livePages = [
+  "/",
+  "/about-us/",
+  "/batch-steam-sterilizer-2/",
+  "/bottle-pouch-filling-machine/",
+  "/chatni-cooking-kettle/",
+  "/cone-mixuture/",
+  "/cont-fruit-veg-washer/",
+  "/contact/",
+  "/continues-rotary-dryer/",
+  "/continuous-conveyor-dryer/",
+  "/continuous-steam-sterilizer-with-dryer/",
+  "/eto-sterilizer/",
+  "/export/",
+  "/feedback/",
+  "/fruits-vegetable-cutting-machine/",
+  "/gallery/",
+  "/infrastructure/",
+  "/management/",
+  "/mass-ribben-paddle-blender/",
+  "/materials-packing-conveyers/",
+  "/mbr-fumigation-machine/",
+  "/mds-desk/",
+  "/mission/",
+  "/network/",
+  "/our-clients/",
+  "/pineapple-skin-remover/",
+  "/products/",
+  "/quality/",
+  "/r-d/",
+  "/retort-steam-sterilizer/",
+  "/s-s-centrifugal-pump/",
+  "/s-s-liquid-mixing/",
+  "/semi-continues-steam-sterllizer/",
+  "/tray-dryer/",
+  "/vacuum-dryer/",
+  "/vision/",
+  "/walk-in-cold-room/",
+];
+
 test.describe("SEO / AEO / GEO", () => {
   test.skip(({ isMobile }) => isMobile, "runs once in desktop project");
 
@@ -10,10 +51,14 @@ test.describe("SEO / AEO / GEO", () => {
     expect(body).toContain("Sitemap: https://www.steamsterilizer.in/sitemap.xml");
   });
 
-  test("sitemap lists only live routes with production URLs", async ({ request }) => {
+  test("sitemap lists every page of the live site with production URLs", async ({ request }) => {
     const xml = await (await request.get("/sitemap.xml")).text();
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-    expect(locs).toEqual(["https://www.steamsterilizer.in/"]);
+    expect(locs.sort()).toEqual(livePages.map((p) => `https://www.steamsterilizer.in${p}`).sort());
+  });
+
+  test("every live page returns 200", async ({ request }) => {
+    for (const path of livePages) expect((await request.get(path)).status(), path).toBe(200);
   });
 
   test("llms.txt is served from verified data and links only to live routes", async ({ request }) => {
@@ -23,7 +68,7 @@ test.describe("SEO / AEO / GEO", () => {
     expect(text).toMatch(/^# JB Brothers/);
     expect(text).toContain("established in 1945");
     const links = [...text.matchAll(/\]\((https:\/\/www\.steamsterilizer\.in[^)]*)\)/g)].map((m) => m[1]);
-    for (const l of links) expect(l.replace("https://www.steamsterilizer.in", "").split("#")[0]).toBe("/");
+    for (const l of links) expect(livePages).toContain(l.replace("https://www.steamsterilizer.in", "").split("#")[0]);
   });
 
   test("JSON-LD graph has Organization, WebSite, WebPage, OfferCatalog and FAQPage matching visible FAQ", async ({ page }) => {
@@ -47,7 +92,7 @@ test.describe("SEO / AEO / GEO", () => {
   });
 
   test("legacy WordPress URLs redirect permanently", async ({ request }) => {
-    for (const path of ["/home-2/", "/feed/", "/comments/feed/"]) {
+    for (const path of ["/home-2/", "/feed/", "/comments/feed/", "/our-service/"]) {
       const res = await request.get(path, { maxRedirects: 0 });
       expect([301, 308]).toContain(res.status());
       expect(res.headers()["location"]).toBe("/");

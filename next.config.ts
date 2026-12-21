@@ -13,10 +13,11 @@ const nextConfig: NextConfig = {
   /**
    * WordPress-only URLs with no page of their own → permanent redirect home.
    * `/home-2/` is the old WordPress slug of the homepage itself.
-   * `/our-service/` (empty, unlinked) is NOT redirected yet — pending client approval.
+   * `/our-service/` was an empty, unlinked WordPress page (still in the live sitemap) — redirected so the
+   * indexed URL doesn't 404. Remove it here if the client prefers a 404/410.
    */
   async redirects() {
-    return ["/home-2/", "/feed/", "/comments/feed/"].map((source) => ({
+    return ["/home-2/", "/feed/", "/comments/feed/", "/our-service/"].map((source) => ({
       source,
       destination: "/",
       permanent: true,
