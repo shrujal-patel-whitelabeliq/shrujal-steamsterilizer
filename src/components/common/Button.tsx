@@ -6,9 +6,9 @@ type Variant = "primary" | "light" | "outline-light" | "outline";
 
 const styles: Record<Variant, string> = {
   primary: "bg-cyan-700 text-white before:bg-indigo-700",
-  light: "bg-white text-indigo-900 before:bg-cyan-700 hover:text-white",
-  "outline-light": "border border-white/40 text-white before:bg-white hover:text-indigo-900",
-  outline: "border border-indigo-700/30 text-indigo-800 before:bg-indigo-700 hover:text-white",
+  light: "bg-white text-indigo-900 before:bg-cyan-700 hover:text-white focus-visible:text-white",
+  "outline-light": "border border-white/40 text-white before:bg-white hover:text-indigo-900 focus-visible:text-indigo-900",
+  outline: "border border-indigo-700/30 text-indigo-800 before:bg-indigo-700 hover:text-white focus-visible:text-white",
 };
 
 interface ButtonProps {
@@ -38,7 +38,7 @@ export function Button({ href, children, variant = "primary", className, icon = 
       {icon && (
         <ArrowUpRight
           aria-hidden="true"
-          className="size-4 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:rotate-45"
+          className="size-4 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:rotate-45 group-focus-visible:translate-x-0.5 group-focus-visible:-translate-y-0.5 group-focus-visible:rotate-45"
         />
       )}
     </>

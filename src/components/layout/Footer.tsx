@@ -17,7 +17,7 @@ export function Footer() {
   const address = [...company.address.lines, company.address.region].join(" ");
 
   return (
-    <footer className="relative overflow-hidden bg-indigo-900 text-white">
+    <footer id="site-footer" tabIndex={-1} className="relative overflow-hidden bg-indigo-900 text-white outline-none">
       {/* Phone numbers lead: the quickest way to reach a manufacturer is to call it */}
       <div className="container-x pt-16 lg:pt-20">
         <Reveal className="flex flex-col gap-10 border-b border-white/10 pb-12 lg:flex-row lg:items-end lg:justify-between lg:gap-16">

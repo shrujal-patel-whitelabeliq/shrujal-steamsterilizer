@@ -14,13 +14,16 @@ export const metadata: Metadata = {
   alternates: { canonical: "/r-d/" },
 };
 
+// Same verbatim text, split after the first sentence so only that one is set as the display lead.
+const [rndLead, ...rndRest] = rnd.split(/(?<=\.)\s+/);
+
 export default function RndPage() {
   return (
     <>
       <PageHero title="R & D" eyebrow="Research and Development" crumbs={[{ label: "R & D", href: "/r-d/" }]} />
       <section aria-labelledby="rnd-title" className="py-20 lg:py-28">
         <div className="container-x grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
-          <TextBlock id="rnd-title" eyebrow="R & D" title="Constant Research and Development" lead paragraphs={[rnd]} />
+          <TextBlock id="rnd-title" eyebrow="R & D" title="Constant Research and Development" lead compactLead paragraphs={[rndLead, rndRest.join(" ")]} />
           <Reveal variant="clip" className="overflow-hidden rounded-btn">
             <Parallax className="aspect-[4/3]" amount={14}>
               <Image

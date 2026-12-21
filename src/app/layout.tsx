@@ -55,9 +55,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a
           href="#main"
-          className="sr-only z-[100] rounded-btn bg-white px-5 py-3 font-bold text-indigo-900 focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+          className="sr-only z-[100] inline-flex items-center gap-2 rounded-btn font-display text-sm font-bold tracking-wide text-indigo-900 shadow-[0_10px_30px_-8px_rgb(0_0_0/0.45)] transition-colors duration-200 focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:bg-white focus:px-9 focus:py-3 focus-visible:bg-cyan-700 focus-visible:text-white"
         >
           Skip to content
+        </a>
+        <a
+          href="#site-footer"
+          className="sr-only z-[100] inline-flex items-center gap-2 rounded-btn font-display text-sm font-bold tracking-wide text-indigo-900 shadow-[0_10px_30px_-8px_rgb(0_0_0/0.45)] transition-colors duration-200 focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:bg-white focus:px-9 focus:py-3 focus-visible:bg-cyan-700 focus-visible:text-white"
+        >
+          Skip to footer
         </a>
         <SmoothScroll>
           <Header />

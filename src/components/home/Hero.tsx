@@ -57,7 +57,7 @@ export function Hero() {
         <div aria-hidden="true" className="bg-blueprint-light absolute inset-0 -z-10" />
       </div>
 
-      <div className="container-x grid flex-1 items-center gap-12 pt-36 lg:grid-cols-[1fr_1fr] lg:pt-40">
+      <div className="container-x grid flex-1 grid-cols-1 items-center gap-12 pt-36 lg:grid-cols-[1fr_1fr] lg:pt-40">
         <div className="hero-copy max-w-2xl">
           <p className="hero-anim-up eyebrow mb-6 text-cyan-700" style={delay(0.2)}>
             Est. {company.established} · Ahmedabad, India
