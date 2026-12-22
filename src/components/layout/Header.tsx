@@ -56,10 +56,7 @@ export function Header() {
             solid ? "max-h-0 border-transparent opacity-0" : "max-h-10 border-white/15 opacity-100",
           )}
         >
-          <div className="container-x flex h-10 items-center justify-between text-white/80">
-            <p>
-              {company.address.street}, {company.address.locality} – {company.address.region}
-            </p>
+          <div className="container-x flex h-10 items-center justify-end text-white/80">
             <div className="flex items-center gap-6">
               <a href={`mailto:${company.email}`} className="hover:text-white">
                 {company.email}
@@ -117,7 +114,7 @@ export function Header() {
               href="/contact/"
               className={cn(
                 "hidden min-h-11 items-center whitespace-nowrap rounded-btn px-5 font-display 2xl:px-6 text-sm font-bold transition-colors duration-300 sm:inline-flex",
-                "bg-[var(--color-brand-cyan)] text-white hover:bg-white hover:text-indigo-900",
+                "bg-cyan-700 text-white hover:bg-white hover:text-indigo-900",
               )}
             >
               Contact Us

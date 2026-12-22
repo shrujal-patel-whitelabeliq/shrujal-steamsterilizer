@@ -57,6 +57,8 @@ export function ProductsSection({ catalog = false }: { catalog?: boolean }) {
       className={catalog ? "bg-steel-50 py-16 lg:py-24" : "bg-steel-50 py-24 lg:py-36"}
     >
       <div className="container-x">
+        {/* Card titles are h3; the catalog page's own h1 skips h2, so this restores the heading order (invisible, no visual change) */}
+        {catalog && <h2 className="sr-only">All products</h2>}
         {!catalog && (
         <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
           <SectionHeading
