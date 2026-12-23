@@ -4,7 +4,6 @@ import { PageHero } from "@/components/layout/PageHero";
 import { Reveal } from "@/components/animations/Reveal";
 import { Parallax } from "@/components/animations/Parallax";
 import { TextBlock } from "@/components/common/TextBlock";
-import { ExploreMore } from "@/components/common/ExploreMore";
 import { rnd } from "@/data/site-content";
 
 export const metadata: Metadata = {
@@ -37,7 +36,6 @@ export default function RndPage() {
           </Reveal>
         </div>
       </section>
-      <ExploreMore current="/r-d/" />
     </>
   );
 }

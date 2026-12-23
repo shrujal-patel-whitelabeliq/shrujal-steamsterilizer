@@ -2,6 +2,7 @@ import Image from "next/image";
 import { FlaskConical, Globe2 } from "lucide-react";
 import { Reveal } from "@/components/animations/Reveal";
 import { Button } from "@/components/common/Button";
+import { RegionFlag } from "@/components/common/RegionFlag";
 import { exportContent, rnd } from "@/data/site-content";
 
 export function RndExportSection() {
@@ -54,8 +55,12 @@ export function RndExportSection() {
           <p className="mt-4 leading-relaxed text-white/75">{exportContent.focus}</p>
           <ul className="mt-8 flex flex-wrap gap-2" aria-label="Export focus regions">
             {exportContent.regions.map((r) => (
-              <li key={r} className="rounded-full border border-white/20 px-4 py-2 text-sm font-bold">
-                {r}
+              <li
+                key={r.label}
+                className="flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-sm font-bold"
+              >
+                <RegionFlag code={r.code} />
+                {r.label}
               </li>
             ))}
           </ul>

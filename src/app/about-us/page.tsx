@@ -6,7 +6,6 @@ import { Reveal } from "@/components/animations/Reveal";
 import { Counter } from "@/components/animations/Counter";
 import { Parallax } from "@/components/animations/Parallax";
 import { TextBlock } from "@/components/common/TextBlock";
-import { ExploreMore } from "@/components/common/ExploreMore";
 import { about, company } from "@/data/site-content";
 
 export const metadata: Metadata = {
@@ -118,8 +117,6 @@ export default function AboutPage() {
           </Reveal>
         </div>
       </section>
-
-      <ExploreMore current="/about-us/" />
     </>
   );
 }

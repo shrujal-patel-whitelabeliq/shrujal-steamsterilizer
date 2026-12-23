@@ -120,7 +120,6 @@ export function EnquiryForm({ defaultProduct = "", variant = "enquiry" }: Enquir
           animate={{ opacity: 1 }}
           exit={{ opacity: 0, y: -10 }}
           className="grid gap-5 rounded-btn bg-white p-6 shadow-[0_40px_80px_-40px_rgb(17_14_43/0.4)] sm:grid-cols-2 sm:p-10"
-          aria-describedby={`${uid}-note`}
         >
           <Field label="Your name" required {...field("name")} err={errorFor("name")} autoComplete="name" />
           <Field label="Email address" required type="email" {...field("email")} err={errorFor("email")} autoComplete="email" />
@@ -147,12 +146,7 @@ export function EnquiryForm({ defaultProduct = "", variant = "enquiry" }: Enquir
             <Field label={feedback ? "Your feedback" : "Your requirement"} required multiline {...field("message")} err={errorFor("message")} />
           </div>
 
-          <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-            <p id={`${uid}-note`} className="text-xs leading-relaxed text-steel-600">
-              Fields marked <span aria-hidden="true">*</span>
-              <span className="sr-only">required</span> are required. Submitting opens your email app with this {word}{" "}
-              addressed to {company.email}.
-            </p>
+          <div className="sm:col-span-2 sm:flex sm:justify-end">
             <button
               type="submit"
               className="group relative isolate inline-flex min-h-12 shrink-0 items-center justify-center gap-3 overflow-hidden rounded-btn bg-indigo-700 px-8 font-display text-sm font-bold text-white transition-colors before:absolute before:inset-0 before:-z-10 before:origin-left before:scale-x-0 before:bg-cyan-700 before:transition-transform before:duration-500 hover:before:scale-x-100"

@@ -85,46 +85,52 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         }}
       />
 
+      {/* Breadcrumb bar — sits right under the fixed header, above the hero */}
+      <div className="relative bg-white pt-24 pb-4 lg:pt-28">
+        <div className="container-x">
+          <div className="hero-anim-up" style={{ "--d": "0.1s" } as React.CSSProperties}>
+            <Breadcrumbs
+              variant="light"
+              items={[
+                { label: "Products", href: "/products/" },
+                { label: product.name, href: productHref(slug) },
+              ]}
+            />
+          </div>
+        </div>
+      </div>
+
       {/* Product hero */}
-      <section className="relative isolate overflow-hidden bg-indigo-950 pt-36 pb-16 text-white lg:pt-44 lg:pb-24">
-        <div aria-hidden="true" className="bg-blueprint absolute inset-0 -z-10 opacity-60" />
+      <section className="relative isolate overflow-hidden bg-white pt-4 pb-16 text-steel-900 lg:pt-8 lg:pb-24">
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_75%_40%,rgb(0_154_211/0.25),transparent_55%)]"
+          className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_75%_40%,rgb(0_154_211/0.12),transparent_55%)]"
         />
         <div className="container-x grid items-center gap-12 lg:grid-cols-[1fr_0.9fr] lg:gap-16">
           <div>
-            <div className="hero-anim-up" style={{ "--d": "0.1s" } as React.CSSProperties}>
-              <Breadcrumbs
-                items={[
-                  { label: "Products", href: "/products/" },
-                  { label: product.name, href: productHref(slug) },
-                ]}
-              />
-            </div>
-            <p className="hero-anim-up eyebrow mt-8 text-cyan-300" style={{ "--d": "0.2s" } as React.CSSProperties}>
+            <p className="hero-anim-up eyebrow mt-0 text-cyan-700" style={{ "--d": "0.2s" } as React.CSSProperties}>
               {category.label}
             </p>
-            <h1 className="mt-5 font-display text-[clamp(2.1rem,5vw,4.25rem)] font-bold leading-[1.04] tracking-tight">
+            <h1 className="mt-5 font-display text-[clamp(2.1rem,5vw,4.25rem)] font-bold leading-[1.04] tracking-tight text-indigo-900">
               <SplitChars text={product.name} delay={0.25} />
             </h1>
             {(detail.overview ?? (product.summary ? [product.summary] : [])).map((p) => (
               <p
                 key={p}
-                className="hero-anim-up mt-6 max-w-xl text-lg leading-relaxed text-white/75"
+                className="hero-anim-up mt-6 max-w-xl text-lg leading-relaxed text-steel-600"
                 style={{ "--d": "0.6s" } as React.CSSProperties}
               >
                 {p}
               </p>
             ))}
             {product.comingSoon && (
-              <p className="hero-anim-up mt-6 max-w-xl text-lg text-white/75" style={{ "--d": "0.6s" } as React.CSSProperties}>
+              <p className="hero-anim-up mt-6 max-w-xl text-lg text-steel-600" style={{ "--d": "0.6s" } as React.CSSProperties}>
                 Details coming soon. Contact us for information about this machine.
               </p>
             )}
             <div className="hero-anim-up mt-10 flex flex-wrap gap-4" style={{ "--d": "0.8s" } as React.CSSProperties}>
               <Button href="#enquiry">Request an Enquiry</Button>
-              <Button href={company.mobiles[0].href} variant="outline-light">
+              <Button href={company.mobiles[0].href} variant="outline">
                 Call {company.mobiles[0].display}
               </Button>
             </div>
@@ -145,7 +151,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
       {/* Details */}
       {(detail.sections.length > 0 || detail.diagram || detail.video) && (
-        <section aria-label={`${product.name} details`} className="py-20 lg:py-28">
+        <section aria-label={`${product.name} details`} className="bg-steel-50 py-20 lg:py-28">
           <div className="container-x grid gap-14 lg:grid-cols-[1fr_340px] lg:gap-16">
             <div className="min-w-0 space-y-16">
               <DetailSections sections={detail.sections} />
@@ -170,7 +176,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                     {detail.diagram.legend && (
                       <Reveal as="ol" stagger={0.03} className="grid content-start gap-2 sm:grid-cols-2 md:grid-cols-1">
                         {detail.diagram.legend.map((item, i) => (
-                          <li key={`${item}-${i}`} className="flex items-center gap-3 rounded-btn bg-steel-50 px-4 py-2.5 text-sm text-indigo-900">
+                          <li key={`${item}-${i}`} className="flex items-center gap-3 rounded-btn border border-steel-200 bg-white px-4 py-2.5 text-sm text-indigo-900">
                             <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-indigo-700 font-display text-xs font-bold text-white">
                               {i + 1}
                             </span>
@@ -203,8 +209,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               )}
             </div>
 
-            {/* Sticky enquiry card */}
-            <aside aria-label="Enquire about this product" className="lg:sticky lg:top-28 lg:self-start">
+            {/* Sticky enquiry card — nudged down to align with the first section's content (not its heading) */}
+            <aside aria-label="Enquire about this product" className="lg:sticky lg:top-28 lg:mt-[60px] lg:self-start">
               <Reveal variant="right" className="rounded-btn bg-indigo-900 p-8 text-white">
                 <p className="eyebrow text-cyan-300">Enquiry</p>
                 <p className="mt-4 font-display text-2xl font-bold leading-tight">Interested in the {product.name}?</p>

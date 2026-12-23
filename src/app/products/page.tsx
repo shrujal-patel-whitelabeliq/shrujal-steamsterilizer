@@ -3,7 +3,7 @@ import { PageHero } from "@/components/layout/PageHero";
 import { ProductsSection } from "@/components/home/ProductsSection";
 import { JsonLd } from "@/components/common/JsonLd";
 import { company } from "@/data/site-content";
-import { productHref, products } from "@/data/products";
+import { listedProducts, productHref } from "@/data/products";
 
 export const metadata: Metadata = {
   title: "Products",
@@ -20,8 +20,8 @@ export default function ProductsPage() {
           "@context": "https://schema.org",
           "@type": "ItemList",
           name: "JB Brothers products",
-          numberOfItems: products.length,
-          itemListElement: products.map((p, i) => ({
+          numberOfItems: listedProducts.length,
+          itemListElement: listedProducts.map((p, i) => ({
             "@type": "ListItem",
             position: i + 1,
             name: p.name,
@@ -32,7 +32,7 @@ export default function ProductsPage() {
       <PageHero
         title="Our Products"
         eyebrow="Food Processing Machinery"
-        intro={`${products.length} machines across sterilization, fumigation, mixing, drying and food processing & handling.`}
+        intro={`${listedProducts.length} machines across sterilization, fumigation, mixing, drying and food processing & handling.`}
         crumbs={[{ label: "Products", href: "/products/" }]}
       />
       <ProductsSection catalog />

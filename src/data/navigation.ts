@@ -1,4 +1,8 @@
-/** Navigation mirrors the live site's header and footer menus exactly. */
+/**
+ * Navigation mirrors the live site's header and footer menus, except Management and
+ * Mission: combined into one "Our Approach" page/link (both live URLs redirect there —
+ * see next.config.ts).
+ */
 
 export interface NavItem {
   label: string;
@@ -9,12 +13,9 @@ export interface NavItem {
 
 export const headerNav: NavItem[] = [
   { label: "Products", href: "/#products", hasProductMenu: true },
-  { label: "Management", href: "/management/" },
+  { label: "Our Approach", href: "/our-approach/" },
   { label: "Quality", href: "/quality/" },
   { label: "Export", href: "/export/" },
-  { label: "Infrastructure", href: "/infrastructure/" },
-  { label: "Mission", href: "/mission/" },
-  { label: "Network", href: "/network/" },
 ];
 
 export const footerNavPart1: NavItem[] = [
@@ -27,9 +28,8 @@ export const footerNavPart1: NavItem[] = [
 
 export const footerNavPart2: NavItem[] = [
   // Same order as the header menu first, then the remaining pages
-  { label: "Management", href: "/management/" },
+  { label: "Our Approach", href: "/our-approach/" },
   { label: "Quality", href: "/quality/" },
-  { label: "Mission", href: "/mission/" },
   { label: "Feedback", href: "/feedback/" },
   { label: "Contact Us", href: "/contact/" },
   // Not in the live footer — added so these live pages are linked from somewhere:

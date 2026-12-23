@@ -16,7 +16,6 @@ const featuredProducts = products.filter((p) => featured.includes(p.slug));
 
 const companyLinks = [
   { label: "About Us", href: "/about-us/" },
-  { label: "Infrastructure", href: "/infrastructure/" },
   { label: "Quality", href: "/quality/" },
   { label: "Export", href: "/export/" },
   { label: "Our Clients", href: "/our-clients/" },

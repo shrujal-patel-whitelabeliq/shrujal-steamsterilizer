@@ -17,11 +17,18 @@ const nextConfig: NextConfig = {
    * indexed URL doesn't 404. Remove it here if the client prefers a 404/410.
    */
   async redirects() {
-    return ["/home-2/", "/feed/", "/comments/feed/", "/our-service/"].map((source) => ({
+    const toHome = ["/home-2/", "/feed/", "/comments/feed/", "/our-service/"].map((source) => ({
       source,
       destination: "/",
       permanent: true,
     }));
+    // The live Management and Mission pages were combined into one new "Our Approach" page.
+    const toOurApproach = ["/management/", "/mission/"].map((source) => ({
+      source,
+      destination: "/our-approach/",
+      permanent: true,
+    }));
+    return [...toHome, ...toOurApproach];
   },
   turbopack: {
     rules: {

@@ -1,4 +1,4 @@
-import { products, productHref } from "@/data/products";
+import { listedProducts, products, productHref } from "@/data/products";
 
 /** Company pages (live-site URLs, trailing slash preserved). */
 export const companyRoutes = [
@@ -6,21 +6,18 @@ export const companyRoutes = [
   "/mds-desk/",
   "/r-d/",
   "/vision/",
-  "/mission/",
   "/quality/",
-  "/management/",
+  "/our-approach/",
   "/export/",
   "/our-clients/",
   "/contact/",
   "/feedback/",
-  "/infrastructure/",
-  "/network/",
   "/gallery/",
   "/products/",
 ] as const;
 
 /** Every route that exists in the new site. Used for prefetching, the sitemap and llms.txt. */
-export const builtRoutes = new Set<string>(["/", ...companyRoutes, ...products.map((p) => productHref(p.slug))]);
+export const builtRoutes = new Set<string>(["/", ...companyRoutes, ...listedProducts.map((p) => productHref(p.slug))]);
 
 /** True for built routes; in-page anchors like "/#contact" resolve to their page path. */
 export function isBuiltRoute(href: string): boolean {
@@ -33,8 +30,8 @@ const productPaths = new Set(products.map((p) => productHref(p.slug)));
 const strip = (p: string) => (p.length > 1 ? p.replace(/\/+$/, "") : p);
 
 /**
- * Is `href` the current page? usePathname() returns "/management" while links
- * use the live-site form "/management/", so trailing slashes are ignored.
+ * Is `href` the current page? usePathname() returns "/quality" while links
+ * use the live-site form "/quality/", so trailing slashes are ignored.
  * "Products" (/products/ or /#products) is also active on every product page.
  */
 export function isActivePath(pathname: string, href: string): boolean {
@@ -49,4 +46,9 @@ export function isActivePath(pathname: string, href: string): boolean {
 /** Exact page match (trailing slash ignored) — e.g. "View all products" only on /products/. */
 export function isSamePath(pathname: string, href: string): boolean {
   return strip(pathname || "/") === strip(href.split(/[?#]/)[0] || "/");
+}
+
+/** True on a product detail page (e.g. /eto-sterilizer/) — its hero is a light/white background. */
+export function isProductDetailPath(pathname: string): boolean {
+  return productPaths.has(`${strip(pathname || "/")}/`);
 }

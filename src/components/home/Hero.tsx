@@ -21,7 +21,7 @@ export function Hero() {
       mm.add(MOTION_OK, () => {
         const scrub = { trigger: root.current, start: "top top", end: "bottom top", scrub: true };
         // Copy drifts up and fades, photo and background move slower than the page
-        gsap.to(".hero-copy", { yPercent: -18, autoAlpha: 0.15, ease: "none", scrollTrigger: scrub });
+        gsap.to(".hero-copy", { yPercent: -18, ease: "none", scrollTrigger: scrub });
         gsap.to(".hero-bg-parallax", { yPercent: 20, ease: "none", scrollTrigger: { ...scrub } });
       });
     },

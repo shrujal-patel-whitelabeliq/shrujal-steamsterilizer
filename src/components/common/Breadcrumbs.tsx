@@ -10,8 +10,18 @@ export interface Crumb {
 }
 
 /** Visible breadcrumb trail + matching BreadcrumbList structured data. Last crumb is the current page. */
-export function Breadcrumbs({ items, className }: { items: Crumb[]; className?: string }) {
+export function Breadcrumbs({
+  items,
+  className,
+  variant = "dark",
+}: {
+  items: Crumb[];
+  className?: string;
+  /** "dark" (default) for a dark/photo hero; "light" for a white hero background. */
+  variant?: "dark" | "light";
+}) {
   const trail = [{ label: "Home", href: "/" }, ...items];
+  const light = variant === "light";
   return (
     <>
       <nav aria-label="Breadcrumb" className={className}>
@@ -21,15 +31,24 @@ export function Breadcrumbs({ items, className }: { items: Crumb[]; className?: 
             return (
               <li key={c.href} className="flex items-center gap-2">
                 {last ? (
-                  <span aria-current="page" className="font-bold text-cyan-300">
+                  <span aria-current="page" className={cn("font-bold", light ? "text-cyan-700" : "text-cyan-300")}>
                     {c.label}
                   </span>
                 ) : (
                   <>
-                    <Link href={c.href} className={cn("text-white/70 transition-colors hover:text-white")}>
+                    <Link
+                      href={c.href}
+                      className={cn(
+                        "transition-colors",
+                        light ? "text-steel-600 hover:text-indigo-900" : "text-white/70 hover:text-white",
+                      )}
+                    >
                       {c.label}
                     </Link>
-                    <ChevronRight aria-hidden="true" className="size-3.5 text-white/40" />
+                    <ChevronRight
+                      aria-hidden="true"
+                      className={cn("size-3.5", light ? "text-steel-400" : "text-white/40")}
+                    />
                   </>
                 )}
               </li>

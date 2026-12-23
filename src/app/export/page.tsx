@@ -3,8 +3,8 @@ import { Globe2, Mail } from "lucide-react";
 import { AppLink as Link } from "@/components/common/AppLink";
 import { PageHero } from "@/components/layout/PageHero";
 import { Reveal } from "@/components/animations/Reveal";
+import { RegionFlag } from "@/components/common/RegionFlag";
 import { TextBlock } from "@/components/common/TextBlock";
-import { ExploreMore } from "@/components/common/ExploreMore";
 import { company, exportContent } from "@/data/site-content";
 import { productHref, products } from "@/data/products";
 
@@ -28,7 +28,6 @@ const exported = [
   "s-s-centrifugal-pump",
   "vacuum-dryer",
   "continuous-conveyor-dryer",
-  "tray-dryer",
 ].map((slug) => products.find((p) => p.slug === slug)!);
 
 export default function ExportPage() {
@@ -52,13 +51,20 @@ export default function ExportPage() {
               </a>
             </Reveal>
           </div>
-          <Reveal variant="right" className="bg-blueprint rounded-btn bg-indigo-900 p-8 text-white sm:p-10 lg:self-start">
+          <Reveal
+            variant="right"
+            className="bg-blueprint rounded-btn bg-indigo-900 p-8 text-white sm:p-10 lg:sticky lg:top-28 lg:mt-10 lg:self-start"
+          >
             <Globe2 aria-hidden="true" className="size-10 text-cyan-300" />
             <h2 className="mt-6 font-display text-2xl font-bold">Export focus</h2>
             <ul className="mt-6 flex flex-wrap gap-2">
               {exportContent.regions.map((r) => (
-                <li key={r} className="rounded-full border border-white/20 px-4 py-2 text-sm font-bold">
-                  {r}
+                <li
+                  key={r.label}
+                  className="flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-sm font-bold"
+                >
+                  <RegionFlag code={r.code} />
+                  {r.label}
                 </li>
               ))}
             </ul>
@@ -86,7 +92,6 @@ export default function ExportPage() {
           </Reveal>
         </div>
       </section>
-      <ExploreMore current="/export/" />
     </>
   );
 }

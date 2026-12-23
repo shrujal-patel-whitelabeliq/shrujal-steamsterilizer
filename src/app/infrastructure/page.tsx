@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/layout/PageHero";
 import { Reveal } from "@/components/animations/Reveal";
 import { Counter } from "@/components/animations/Counter";
-import { ExploreMore } from "@/components/common/ExploreMore";
 import { about, company } from "@/data/site-content";
 
 export const metadata: Metadata = {
@@ -42,7 +41,6 @@ export default function InfrastructurePage() {
           </Reveal>
         </div>
       </section>
-      <ExploreMore current="/infrastructure/" />
     </>
   );
 }

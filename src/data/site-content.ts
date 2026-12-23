@@ -97,7 +97,15 @@ export const exportContent = {
   text: "Exports enquiries are generated from various parts of the world for the supply of wide range of Batch Steam Sterilizer, Retort Steam Sterilizer, ETO Sterilzer, Continuous Steam Sterilizer With Dryer, MBR Fumigation machine, Mass Ribben Paddle Blender, Cone Mixuture, S.S Liquid mixing, S.S Centrifugal Pump, Vacuum dryer, Continuous Conveyor Dryer, Tray dryer.",
   focus:
     "Right now the company is focussing to exports its products in countries like European, African, Russian, & other Asian Countries.",
-  regions: ["European", "African", "Russian", "Other Asian Countries"],
+  /** `code` maps to a flag badge (RegionFlag component). No single flag exists for
+   *  "African" or "Other Asian Countries" (multi-country regions), so those render
+   *  a neutral globe mark instead of a fabricated flag. */
+  regions: [
+    { label: "European", code: "eu" as const },
+    { label: "African", code: "africa" as const },
+    { label: "Russian", code: "ru" as const },
+    { label: "Other Asian Countries", code: "asia" as const },
+  ],
   /** Live page ends "…mail us to :" with no address; completed with the company email (flagged). */
   mailLine: "For further details you can just mail us to:",
 };

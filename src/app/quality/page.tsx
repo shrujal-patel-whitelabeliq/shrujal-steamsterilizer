@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { ShieldCheck, Target } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
 import { Reveal } from "@/components/animations/Reveal";
-import { ExploreMore } from "@/components/common/ExploreMore";
 import { quality } from "@/data/site-content";
 
 export const metadata: Metadata = {
@@ -46,7 +45,6 @@ export default function QualityPage() {
           ))}
         </div>
       </section>
-      <ExploreMore current="/quality/" />
     </>
   );
 }

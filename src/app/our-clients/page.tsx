@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { PageHero } from "@/components/layout/PageHero";
 import { Reveal } from "@/components/animations/Reveal";
-import { ExploreMore } from "@/components/common/ExploreMore";
 import { clientLogos, listedClientCount } from "@/data/site-content";
 import { ClientList } from "./ClientList";
 
@@ -43,7 +42,6 @@ export default function ClientsPage() {
           <ClientList />
         </div>
       </section>
-      <ExploreMore current="/our-clients/" />
     </>
   );
 }

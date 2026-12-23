@@ -10,7 +10,8 @@ const publicPath = (p: string) => path.join(process.cwd(), "public", p);
 describe("product data", () => {
   it("contains all 21 products from the live site menu", () => {
     expect(products).toHaveLength(21);
-    expect(productMenuOrder).toHaveLength(21);
+    // 2 are "Coming Soon" on the live site and are kept out of the listed menu order.
+    expect(productMenuOrder).toHaveLength(19);
     expect(getMenuProducts().map((p) => p.slug)).toEqual([...productMenuOrder]);
   });
 
@@ -30,12 +31,12 @@ describe("product data", () => {
     }
   });
 
-  it("filters by category and every product belongs to a defined category", () => {
-    expect(getProductsByCategory("all")).toHaveLength(21);
+  it("filters by category and every listed product belongs to a defined category", () => {
+    expect(getProductsByCategory("all")).toHaveLength(19);
     const total = productCategories
       .filter((c) => c.id !== "all")
       .reduce((n, c) => n + getProductsByCategory(c.id).length, 0);
-    expect(total).toBe(21);
+    expect(total).toBe(19);
   });
 });
 
@@ -51,10 +52,10 @@ describe("site content", () => {
 
   it("navigation mirrors the live menus", () => {
     expect(headerNav.map((n) => n.label)).toEqual([
-      "Home", "Products", "Management", "Quality", "Export", "Infrastructure", "Mission", "Network",
+      "Home", "Products", "Our Approach", "Quality", "Export",
     ]);
     expect([...footerNavPart1, ...footerNavPart2].map((n) => n.label)).toEqual([
-      "About Us", "R & D", "Vision", "Our Clients", "Export", "Feedback", "Contact Us", "Management", "Quality", "Mission",
+      "About Us", "R & D", "Vision", "Our Clients", "Export", "Feedback", "Contact Us", "Our Approach", "Quality",
     ]);
   });
 });
@@ -65,6 +66,7 @@ describe("built routes", async () => {
     expect(isBuiltRoute("/")).toBe(true);
     expect(isBuiltRoute("/#contact")).toBe(true);
     expect(isBuiltRoute("/management/")).toBe(false);
+    expect(isBuiltRoute("/our-approach/")).toBe(true);
     expect(isBuiltRoute("mailto:x@y.com")).toBe(true);
   });
 });

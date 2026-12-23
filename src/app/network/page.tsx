@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/layout/PageHero";
 import { Reveal } from "@/components/animations/Reveal";
 import { Button } from "@/components/common/Button";
-import { ExploreMore } from "@/components/common/ExploreMore";
 
 export const metadata: Metadata = {
   title: "Network",
@@ -33,7 +32,6 @@ export default function NetworkPage() {
           </Reveal>
         </div>
       </section>
-      <ExploreMore current="/network/" />
     </>
   );
 }

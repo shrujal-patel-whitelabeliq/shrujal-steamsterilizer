@@ -5,12 +5,11 @@ import { AppLink as Link } from "@/components/common/AppLink";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ChevronDown, Phone } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { headerNav } from "@/data/navigation";
-import { company } from "@/data/site-content";
 import { getMenuProducts, productCategories, productHref, type Product } from "@/data/products";
 import { cn } from "@/lib/cn";
-import { isActivePath, isSamePath } from "@/lib/routes";
+import { isActivePath, isProductDetailPath, isSamePath } from "@/lib/routes";
 import { MobileMenu } from "./MobileMenu";
 
 const menuProducts = getMenuProducts();
@@ -34,8 +33,8 @@ export function Header() {
 
   // Header style depends on scroll position only — opening Products must not shift the bar (same as other items)
   const solid = scrolled;
-  // Header is always dark: a solid dark bar on the light homepage hero, and once scrolled on any page
-  const darkBar = pathname === "/" && !scrolled;
+  // Header is always dark: a solid dark bar on light heroes (homepage, product pages), and once scrolled on any page
+  const darkBar = (pathname === "/" || isProductDetailPath(pathname)) && !scrolled;
 
   return (
     <>
@@ -49,26 +48,6 @@ export function Header() {
               : "bg-transparent",
         )}
       >
-        {/* Top contact strip — collapses when scrolled */}
-        <div
-          className={cn(
-            "hidden overflow-hidden border-b text-xs transition-[max-height,opacity] duration-500 xl:block",
-            solid ? "max-h-0 border-transparent opacity-0" : "max-h-10 border-white/15 opacity-100",
-          )}
-        >
-          <div className="container-x flex h-10 items-center justify-end text-white/80">
-            <div className="flex items-center gap-6">
-              <a href={`mailto:${company.email}`} className="hover:text-white">
-                {company.email}
-              </a>
-              <a href={company.mobiles[0].href} className="flex items-center gap-2 hover:text-white">
-                <Phone aria-hidden="true" className="size-3.5" />
-                {company.mobiles[0].display}
-              </a>
-            </div>
-          </div>
-        </div>
-
         <div
           className={cn(
             "container-x flex items-center justify-between gap-4 transition-[height] duration-500 2xl:gap-6",

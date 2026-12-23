@@ -6,7 +6,7 @@ import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
 import { observeBatch } from "@/lib/observe";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { ProductCard } from "@/components/common/ProductCard";
-import { getProductsByCategory, productCategories, products, type ProductCategory } from "@/data/products";
+import { getProductsByCategory, listedProducts, productCategories, type ProductCategory } from "@/data/products";
 import { cn } from "@/lib/cn";
 
 const INITIAL_VISIBLE = 8;
@@ -67,7 +67,7 @@ export function ProductsSection({ catalog = false }: { catalog?: boolean }) {
             title="Machinery for every stage of food processing"
             intro={
               <p>
-                {products.length} machines across sterilization, fumigation, mixing, drying and food processing &amp;
+                {listedProducts.length} machines across sterilization, fumigation, mixing, drying and food processing &amp;
                 handling.
               </p>
             }
@@ -144,7 +144,7 @@ export function ProductsSection({ catalog = false }: { catalog?: boolean }) {
               aria-expanded={expanded}
               className="group inline-flex min-h-12 items-center gap-3 rounded-btn border border-indigo-700/30 px-8 font-display text-sm font-bold text-indigo-800 transition-colors duration-300 hover:bg-indigo-700 hover:text-white"
             >
-              {expanded ? "Show fewer products" : `View all ${products.length} products`}
+              {expanded ? "Show fewer products" : `View all ${listedProducts.length} products`}
             </button>
           </div>
         )}

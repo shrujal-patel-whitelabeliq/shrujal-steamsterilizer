@@ -72,7 +72,7 @@ export function MdsDesk() {
       <div className="container-x grid gap-12 lg:grid-cols-[auto_1fr] lg:gap-20">
         <Reveal variant="scale" className="flex lg:block">
           <span className="flex size-24 items-center justify-center rounded-full bg-brand-cyan lg:size-32">
-            <Quote aria-hidden="true" className="size-10 text-white lg:size-14" />
+            <Quote aria-hidden="true" className="size-10 rotate-180 text-white lg:size-14" />
           </span>
         </Reveal>
 

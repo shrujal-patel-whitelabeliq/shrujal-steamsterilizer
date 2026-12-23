@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Quote } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
 import { Reveal } from "@/components/animations/Reveal";
-import { ExploreMore } from "@/components/common/ExploreMore";
 import { mdsDesk } from "@/data/site-content";
 
 export const metadata: Metadata = {
@@ -38,7 +37,6 @@ export default function MdsDeskPage() {
           </blockquote>
         </div>
       </section>
-      <ExploreMore current="/mds-desk/" />
     </>
   );
 }

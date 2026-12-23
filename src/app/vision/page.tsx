@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/layout/PageHero";
 import { TextBlock } from "@/components/common/TextBlock";
-import { ExploreMore } from "@/components/common/ExploreMore";
 import { vision } from "@/data/site-content";
 
 export const metadata: Metadata = {
@@ -19,7 +18,6 @@ export default function VisionPage() {
           <TextBlock lead paragraphs={vision} className="max-w-4xl" />
         </div>
       </section>
-      <ExploreMore current="/vision/" />
     </>
   );
 }

@@ -33,6 +33,7 @@ export const productCategories: { id: ProductCategory | "all"; label: string }[]
   { id: "processing", label: "Processing & Handling" },
 ];
 
+/** All real products, including those still `comingSoon` (needed so their pages still build). */
 export const products: Product[] = [
   {
     slug: "semi-continues-steam-sterllizer",
@@ -201,9 +202,7 @@ export const productMenuOrder = [
   "s-s-centrifugal-pump",
   "vacuum-dryer",
   "continuous-conveyor-dryer",
-  "tray-dryer",
   "bottle-pouch-filling-machine",
-  "fruits-vegetable-cutting-machine",
   "chatni-cooking-kettle",
   "pineapple-skin-remover",
   "cont-fruit-veg-washer",
@@ -216,8 +215,11 @@ export function productHref(slug: string) {
   return `/${slug}/`;
 }
 
+/** Products with real content — excludes `comingSoon` stubs from catalog, counts and feeds. */
+export const listedProducts = products.filter((p) => !p.comingSoon);
+
 export function getProductsByCategory(category: ProductCategory | "all") {
-  return category === "all" ? products : products.filter((p) => p.category === category);
+  return category === "all" ? listedProducts : listedProducts.filter((p) => p.category === category);
 }
 
 export function getMenuProducts() {

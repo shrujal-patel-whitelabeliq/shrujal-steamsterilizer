@@ -1,6 +1,12 @@
 import { expect, test } from "@playwright/test";
 
-/** Every page in the live WordPress sitemap (wp-sitemap-posts-page-1.xml) except the empty, redirected /our-service/. */
+/**
+ * Every page in the live WordPress sitemap (wp-sitemap-posts-page-1.xml) except the empty,
+ * redirected /our-service/ and the pages still marked "Coming Soon" on the live site
+ * (see `unlistedPages` below — they're deliberately left out of nav/sitemap/llms.txt), plus
+ * one deliberate departure from the live site: /management/ and /mission/ are combined into
+ * a new /our-approach/ page here (both old URLs 301-redirect to it — see next.config.ts).
+ */
 const livePages = [
   "/",
   "/about-us/",
@@ -16,16 +22,12 @@ const livePages = [
   "/eto-sterilizer/",
   "/export/",
   "/feedback/",
-  "/fruits-vegetable-cutting-machine/",
   "/gallery/",
-  "/infrastructure/",
-  "/management/",
   "/mass-ribben-paddle-blender/",
   "/materials-packing-conveyers/",
   "/mbr-fumigation-machine/",
   "/mds-desk/",
-  "/mission/",
-  "/network/",
+  "/our-approach/",
   "/our-clients/",
   "/pineapple-skin-remover/",
   "/products/",
@@ -35,11 +37,13 @@ const livePages = [
   "/s-s-centrifugal-pump/",
   "/s-s-liquid-mixing/",
   "/semi-continues-steam-sterllizer/",
-  "/tray-dryer/",
   "/vacuum-dryer/",
   "/vision/",
   "/walk-in-cold-room/",
 ];
+
+/** Still built and reachable directly, but unlisted (nav/sitemap/llms.txt) — live site shows "Coming Soon". */
+const unlistedPages = ["/infrastructure/", "/network/", "/tray-dryer/", "/fruits-vegetable-cutting-machine/"];
 
 test.describe("SEO / AEO / GEO", () => {
   test.skip(({ isMobile }) => isMobile, "runs once in desktop project");
@@ -58,7 +62,7 @@ test.describe("SEO / AEO / GEO", () => {
   });
 
   test("every live page returns 200", async ({ request }) => {
-    for (const path of livePages) expect((await request.get(path)).status(), path).toBe(200);
+    for (const path of [...livePages, ...unlistedPages]) expect((await request.get(path)).status(), path).toBe(200);
   });
 
   test("llms.txt is served from verified data and links only to live routes", async ({ request }) => {
@@ -82,7 +86,7 @@ test.describe("SEO / AEO / GEO", () => {
       await expect(page.getByText(q.acceptedAnswer.text)).toBeAttached();
     }
     const catalog = ld["@graph"].find((n: { "@type": string }) => n["@type"] === "OfferCatalog");
-    expect(catalog.itemListElement).toHaveLength(21);
+    expect(catalog.itemListElement).toHaveLength(19);
   });
 
   test("FAQ answers are in the server HTML (readable without JavaScript)", async ({ request }) => {
@@ -96,6 +100,14 @@ test.describe("SEO / AEO / GEO", () => {
       const res = await request.get(path, { maxRedirects: 0 });
       expect([301, 308]).toContain(res.status());
       expect(res.headers()["location"]).toBe("/");
+    }
+  });
+
+  test("the old Management and Mission URLs redirect permanently to Our Approach", async ({ request }) => {
+    for (const path of ["/management/", "/mission/"]) {
+      const res = await request.get(path, { maxRedirects: 0 });
+      expect([301, 308]).toContain(res.status());
+      expect(res.headers()["location"]).toBe("/our-approach/");
     }
   });
 

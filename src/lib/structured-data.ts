@@ -1,5 +1,5 @@
 import { about, company, exportContent, faqs } from "@/data/site-content";
-import { productHref, products } from "@/data/products";
+import { listedProducts, productHref } from "@/data/products";
 
 /**
  * Homepage JSON-LD as a single @graph (Organization, WebSite, WebPage,
@@ -57,7 +57,7 @@ export function homeJsonLd() {
           "Food processing machinery",
           "Textile processing machinery",
         ],
-        areaServed: exportContent.regions,
+        areaServed: exportContent.regions.map((r) => r.label),
         hasOfferCatalog: { "@id": `${company.url}/#products` },
       },
       {
@@ -82,8 +82,8 @@ export function homeJsonLd() {
         "@type": "OfferCatalog",
         "@id": `${company.url}/#products`,
         name: "JB Brothers food processing machinery",
-        numberOfItems: products.length,
-        itemListElement: products.map((p, i) => ({
+        numberOfItems: listedProducts.length,
+        itemListElement: listedProducts.map((p, i) => ({
           "@type": "ListItem",
           position: i + 1,
           item: {
