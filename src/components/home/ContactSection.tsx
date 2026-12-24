@@ -98,7 +98,7 @@ export function ContactSection() {
   );
 }
 
-function IconBox({ children }: { children: React.ReactNode }) {
+export function IconBox({ children }: { children: React.ReactNode }) {
   return (
     <span className="flex size-12 shrink-0 items-center justify-center rounded-btn border border-steel-200 bg-steel-50 text-cyan-700">
       {children}
